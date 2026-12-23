@@ -128,6 +128,8 @@ body.busy .rail .mark .ring { animation: spin 6s linear infinite; }
 .side header h2 { font-size: 17px; font-weight: 700; margin: 0; flex: 1; letter-spacing: -.02em; }
 .side .body { flex: 1; overflow-y: auto; padding: 0 8px 16px; min-height: 0; overscroll-behavior: contain; }
 .side .search { padding: 0 14px 8px; }
+.side .item .kws { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.side .item .kws i { font-style: normal; font-size: 10.5px; padding: 1px 6px; border-radius: 8px; background: var(--sunk); color: var(--ink-3); }
 .newbtn { display: inline-flex; align-items: center; gap: 5px; background: var(--ink); color: var(--bg); border-color: transparent; font-weight: 600; padding: 6px 12px 6px 9px; }
 .newbtn:hover { border-color: transparent; opacity: .9; }
 .newbtn svg.i { width: 16px; height: 16px; }
@@ -188,7 +190,10 @@ body.busy .rail .mark .ring { animation: spin 6s linear infinite; }
 .top .m { display: none; }
 .tabs { flex: 1; min-width: 0; position: relative; display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; align-items: flex-end; align-self: stretch; scroll-snap-type: x proximity; }
 .tabs::-webkit-scrollbar { display: none; }
-.tab { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 12px; border-radius: 10px 10px 0 0; cursor: pointer; font-size: 13.5px; color: var(--ink-2); max-width: 230px; min-width: 0; flex: 0 1 auto; position: relative; user-select: none; scroll-snap-align: start; transition: background .15s, color .15s; }
+.tab { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 12px; border-radius: 10px 10px 0 0; cursor: pointer; font-size: 13.5px; color: var(--ink-2); max-width: 230px; min-width: 64px; flex: 1 1 0; position: relative; user-select: none; scroll-snap-align: start; transition: background .15s, color .15s; }
+.tabs.lock .tab { flex: 0 0 var(--tabw); max-width: none; }
+.tabs.dragging .tab { transition: transform .18s var(--ease), background .15s; }
+.tabs.dragging .tab.drag { transition: none; z-index: 2; background: var(--surface); box-shadow: var(--shadow-lg); cursor: grabbing; }
 .tab.enter { animation: tabin .28s var(--ease); }
 .tab:hover { background: color-mix(in srgb, var(--surface) 55%, transparent); color: var(--ink); }
 .tab.vis { background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); }
@@ -274,6 +279,7 @@ details[open]::details-content { block-size: auto; }
 .tool .subs { font-size: 11.5px; color: var(--amber); white-space: nowrap; }
 .tool pre { font: 12px/1.45 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 4px 0 8px 22px; max-height: 300px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
 .tool pre.res { border-left: 3px solid var(--ok); }
+.inject { margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--sunk); border-left: 3px solid var(--amber); white-space: pre-wrap; font-size: 14px; }
 .sublog { margin: 2px 0 8px 22px; border-left: 2px solid var(--amber); padding-left: 8px; }
 .sublog > summary { cursor: pointer; font-size: 12.5px; color: var(--amber); padding: 3px 0; }
 .sublog .subtext { white-space: pre-wrap; font-size: 13px; margin: 6px 0; color: var(--ink); }
@@ -301,6 +307,17 @@ form.escolha .esc-acts button[type=submit] { background: var(--amber); color: va
 .follow { position: absolute; left: 50%; transform: translateX(-50%); bottom: 118px; z-index: 3; border-radius: 99px; box-shadow: var(--shadow); font-size: 12.5px; padding: 6px 14px; animation: rise .25s var(--ease); }
 .follow:active { transform: translateX(-50%) scale(.97); }
 .composerWrap { padding: 6px 16px calc(12px + env(safe-area-inset-bottom)); flex: none; }
+/* Modo /qwen: modelo local sem filtro — painel vermelho de alerta */
+.qwenbar { display: none; }
+.pane.qwen { --bg: #1d0505; --surface: #120202; --sunk: #2a0808; --line: #5c1010; --line-2: #8a1a1a; --ink: #ffe3e3; --ink-2: #ff9b9b; --ink-3: #c06060;
+  --amber: #ff2a2a; --amber-ink: #fff; --amber-soft: #4a0c0c; --link: #ff8080; color: var(--ink); box-shadow: inset 0 0 0 2px #ff1a1a, inset 0 0 60px rgba(255,0,0,.18); }
+.pane.qwen .qwenbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; padding: 5px 10px; font: 700 12px/1.3 ui-monospace, monospace; letter-spacing: .12em; color: #fff;
+  background: repeating-linear-gradient(-45deg, #b00000 0 14px, #1a0000 14px 28px); text-shadow: 0 0 6px #000, 0 0 2px #000; animation: qwenpulse 2.4s ease-in-out infinite; }
+.pane.qwen .qwenbar b { background: #000; padding: 1px 8px; border-radius: 4px; color: #ff4040; }
+.pane.qwen .ph { background: linear-gradient(180deg, #3a0000, #160202); }
+.pane.qwen .composer { border-color: #ff2a2a; box-shadow: 0 0 0 1px #ff2a2a, 0 0 18px rgba(255,30,30,.35); }
+.pane.qwen .send { background: #ff2a2a !important; color: #fff !important; }
+@keyframes qwenpulse { 50% { filter: brightness(1.35); } }
 .composer { max-width: 800px; margin: 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 8px 8px 6px 14px; position: relative; transition: border-color .15s, box-shadow .15s; }
 .composer:focus-within { border-color: var(--line-2); box-shadow: var(--shadow); background: var(--surface); }
 .composer textarea { display: block; width: 100%; border: 0; outline: 0; resize: none; background: transparent; padding: 4px 0; max-height: 38vh; min-height: 26px; color: var(--ink); line-height: 1.5; }
@@ -331,6 +348,14 @@ form.escolha .esc-acts button[type=submit] { background: var(--amber); color: va
 .viewer img, .viewer video { max-width: 100%; border-radius: 10px; }
 .viewer iframe { width: 100%; height: 100%; border: 0; background: #fff; border-radius: 8px; }
 .viewer.full { padding: 0; }
+.emb { border: 1px solid var(--line); border-radius: var(--r); margin: 10px 0; overflow: hidden; background: var(--bg); }
+.emb-h { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.emb-h svg { width: 16px; height: 16px; flex: none; } .emb-h .sp { flex: 1; } .emb-h .muted { opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.emb-h button { padding: 5px 10px; border-radius: 8px; font-size: 12.5px; }
+.emb-b { max-height: 70vh; overflow: auto; padding: 12px 14px; } .emb-b:has(iframe) { padding: 0; }
+.emb-b iframe { width: 100%; height: min(620px, 70vh); border: 0; display: block; background: #fff; }
+.emb[data-painel] .emb-b iframe { background: #0b141a; }
+.emb-b img, .emb-b video { max-width: 100%; border-radius: 8px; } .emb-b pre { font: 12.5px/1.5 var(--mono); margin: 0; white-space: pre-wrap; word-break: break-word; }
 
 /* --- central --- */
 .hub { flex: 1; overflow-y: auto; padding: 14px 18px 40px; overscroll-behavior: contain; }
@@ -579,6 +604,7 @@ form.escolha .esc-acts button[type=submit] { background: var(--amber); color: va
     <button data-side="integ" title="Integrações: MCPs, SSH, skills, chaves" aria-label="Integrações"></button>
     <button id="railTerm" title="Novo terminal" aria-label="Novo terminal"></button>
     <button id="railPalette" title="Buscar tudo (Ctrl+K)" aria-label="Buscar"></button>
+    <button id="railFila" title="Fila de respostas do WhatsApp (Enter envia)" aria-label="Fila"><span class="count" data-fila hidden></span></button>
     <button id="railTarefas" title="Minhas tarefas e dia da empresa" aria-label="Tarefas"></button>
     <button id="railAgenda" title="Agenda (Google), com links do Meet" aria-label="Agenda"></button>
     <button id="railVoz" title="Modo voz: fale e ouça a resposta" aria-label="Modo voz"></button>
@@ -615,6 +641,7 @@ const P = {
   term: '<path d="M4 5h16v14H4zM7 10l3 2-3 2M12 15h5"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   people: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0M16.5 5.6a3 3 0 0 1 0 5.8M17.5 14.2a5 5 0 0 1 3 5.3"/>',
   cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  send: '<path d="M3 11.5L21 4l-7.5 17-2.5-7z M11 14l10-10"/>',
   tasks: '<path d="M5 4h14v16H5zM8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3M15 9.5h1M15 15.5h1"/>',
   wa: '<path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L3.8 20.2l4.2-1.1A8.2 8.2 0 1 0 12 3.8z"/><path d="M9 9.2c.2 2.6 2.7 5.2 5.6 5.6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
@@ -638,15 +665,18 @@ const ic = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidde
 // Bloco ```escolha {json}``` do assistente vira um checklist clicável: opções pré-marcadas, campo "outro" e
 // "Enviar" (ou "Editar antes", que só joga a resposta no campo de texto). Formato:
 // {"titulo":"…","itens":[{"id":"H01","pergunta":"…","opcoes":["Sim","Não"],"padrao":0,"multi":false}]}
-const ESC_RE = /```escolha\s*\n([\s\S]*?)```/g;
+// Também: ```painel\nfila``` (ou tarefas) embute a tela na mensagem; ```arquivo\n/caminho``` (um por linha) mostra a prévia inline.
+const ESC_RE = /```(escolha|painel|arquivo)[ \t]*\n([\s\S]*?)```/g;
 function renderEscolhas(text, pane) {
   let out = "", last = 0, m;
   ESC_RE.lastIndex = 0;
   while ((m = ESC_RE.exec(text))) {
     out += `<div class="md">${md(text.slice(last, m.index))}</div>`;
     last = ESC_RE.lastIndex;
-    let spec; try { spec = JSON.parse(m[1]); } catch { out += `<div class="md">${md(m[0])}</div>`; continue; }
-    const key = "e" + [...m[1]].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
+    if (m[1] === "painel") { const nome = m[2].trim().split(/\s+/)[0].toLowerCase(); out += `<div class="emb" data-painel="${esc(nome)}"></div>`; continue; }
+    if (m[1] === "arquivo") { out += m[2].split("\n").map((l) => l.trim()).filter(Boolean).map((p) => `<div class="emb" data-arq="${esc(p)}"></div>`).join(""); continue; }
+    let spec; try { spec = JSON.parse(m[2]); } catch { out += `<div class="md">${md(m[0])}</div>`; continue; }
+    const key = "e" + [...m[2]].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
     const st = (pane.escolhas ||= {});
     out += `<form class="escolha" data-esc="${key}">${spec.titulo ? `<b>${esc(spec.titulo)}</b>` : ""}`
       + (spec.itens || []).map((it, n) => {
@@ -659,6 +689,45 @@ function renderEscolhas(text, pane) {
       + `<div class="esc-acts"><button type="submit">Enviar</button><button type="button" data-edit>Editar antes</button></div></form>`;
   }
   return out + `<div class="md">${md(text.slice(last))}</div>`;
+}
+const PAINEIS = { fila: { titulo: "Fila de respostas", src: "/fila/", abrir: () => openFila(), ico: "send" },
+  tarefas: { titulo: "Tarefas", src: "/eu/", abrir: () => openTodo(), ico: "tasks" } };
+let _embObs;
+function embObs() {
+  return (_embObs ||= new IntersectionObserver((ents) => {
+    for (const e of ents) {
+      const d = e.target;
+      if (e.isIntersecting) { if (!d._vivo) { d._vivo = 1; d._load && d._load(); } if (!d._unload) _embObs.unobserve(d); }
+      else if (d._vivo && d._unload) { d._vivo = 0; d._unload(); }
+    }
+  }, { rootMargin: "400px 0px" }));
+}
+function bindEmbeds(el, isLive) {
+  $$(".emb", el).forEach((d) => {
+    if (d.dataset.pronto) return;
+    const pn = d.dataset.painel && PAINEIS[d.dataset.painel], path = d.dataset.arq;
+    const titulo = pn ? pn.titulo : path ? base(path) : d.dataset.painel;
+    if (isLive) { d.innerHTML = `<div class="emb-h">${ic(pn ? pn.ico : "doc")}<b>${esc(titulo || "")}</b><span class="muted">aparece quando a resposta terminar</span></div>`; return; }
+    d.dataset.pronto = 1;
+    if (d.dataset.painel && !pn) { d.innerHTML = `<div class="emb-h"><b>Painel desconhecido: ${esc(d.dataset.painel)}</b></div>`; return; }
+    d.innerHTML = `<div class="emb-h">${ic(pn ? pn.ico : "doc")}<b>${esc(titulo)}</b>${path ? `<span class="muted mono">${esc(tilde(path.slice(0, path.lastIndexOf("/")) || "/"))}</span>` : ""}<span class="sp"></span>`
+      + `${path ? `<button type="button" data-e="dl">Baixar</button>` : ""}<button type="button" data-e="tab">Abrir em aba</button></div><div class="emb-b"></div>`;
+    const b = $(".emb-b", d);
+    // 11/12/2026: carregar só quando aparece na tela. Painéis (iframes vivos, com polling) saem da memória ao rolar para
+    // longe; antes, uma conversa com 6 filas + PDFs carregava tudo junto e travava o chat.
+    if (pn) {
+      const vazio = () => { b.innerHTML = `<div class="muted" style="padding:14px">${esc(pn.titulo)}: role até aqui para carregar</div>`; };
+      d._load = () => { b.innerHTML = `<iframe src="${pn.src}" title="${esc(pn.titulo)}"></iframe>`; };
+      d._unload = vazio;
+      vazio();
+    } else {
+      b.innerHTML = `<div class="muted" style="padding:14px">carregando prévia…</div>`;
+      d._load = () => previewInto(b, path, true);
+    }
+    embObs().observe(d);
+    $('[data-e="tab"]', d).onclick = () => (pn ? pn.abrir() : openTab({ kind: "file", path }));
+    const dl = $('[data-e="dl"]', d); if (dl) dl.onclick = () => (location.href = `/api/file?path=${encodeURIComponent(path)}&dl=1`);
+  });
 }
 function bindEscolhas(el, pane) {
   $$("form.escolha", el).forEach((f) => {
@@ -677,8 +746,7 @@ function bindEscolhas(el, pane) {
 
 const touch = matchMedia("(pointer: coarse)").matches;
 const narrow = () => matchMedia("(max-width: 860px)").matches;
-const HOME_FALLBACK = "/";
-const TASKS_URL = "/eu/";
+const HOME_FALLBACK = "~";
 
 const S = { convs: [], terms: [], catalog: null, notes: [], online: false, usage: null,
   side: localStorage.getItem("v2.side") || "convs", tabs: [], view: [], focus: 0,
@@ -767,6 +835,7 @@ function makePane(spec) {
   if (spec.kind === "hub") return new HubPane(spec);
   if (spec.kind === "wa") return new WaPane(spec);
   if (spec.kind === "todo") return new TodoPane(spec);
+  if (spec.kind === "fila") return new FilaPane(spec);
   if (spec.kind === "agenda") return new AgendaPane(spec);
   if (spec.kind === "pessoas") return new PessoasPane(spec);
   if (spec.kind === "voz") return new VozPane(spec);
@@ -840,9 +909,12 @@ function focusTab(t) {
 }
 
 const seenTabs = new WeakSet();
+let tabDrag = null, dragClick = false;
 let tabsRaf = 0;
 const renderTabsSoon = () => { if (!tabsRaf) tabsRaf = requestAnimationFrame(() => { tabsRaf = 0; renderTabs(); }); };
 function renderTabs(scroll) {
+  if (tabDrag?.on) return; // re-renderiza ao soltar
+  if (tabsEl.classList.contains("lock")) scroll = false;
   tabsEl.innerHTML = S.tabs.map((t, i) => {
     const inf = t.tabInfo(), vi = S.view.indexOf(t);
     const cls = `tab${vi >= 0 ? " vis" : ""}${vi === S.focus ? " on" : ""}${seenTabs.has(t) ? "" : " enter"}`;
@@ -855,7 +927,7 @@ function renderTabs(scroll) {
 }
 tabsEl.addEventListener("click", (e) => {
   const c = e.target.closest("[data-close]");
-  if (c) { e.stopPropagation(); return closeTab(S.tabs[+c.dataset.close]); }
+  if (c) { e.stopPropagation(); if (e.detail || e.pointerType === "mouse") lockTabWidths(); return closeTab(S.tabs[+c.dataset.close]); }
   const t = e.target.closest(".tab"); if (!t) return;
   const tab = S.tabs[+t.dataset.i];
   if (narrow() && tab === focused()) return tabSheet(); // no celular, tocar na aba atual lista todas
@@ -871,7 +943,51 @@ function tabSheet() {
     const r = e.target.closest("[data-t]"); if (r) { closePop(); showTab(S.tabs[+r.dataset.t], false); }
   });
 }
-tabsEl.addEventListener("auxclick", (e) => { const t = e.target.closest(".tab"); if (t && e.button === 1) closeTab(S.tabs[+t.dataset.i]); });
+tabsEl.addEventListener("auxclick", (e) => { const t = e.target.closest(".tab"); if (t && e.button === 1) { e.preventDefault(); lockTabWidths(); closeTab(S.tabs[+t.dataset.i]); } });
+// Fechar com o mouse congela a largura das abas (como no Chrome): o próximo X fica sob o cursor; solta ao sair da faixa.
+function lockTabWidths() {
+  if (narrow() || tabsEl.classList.contains("lock")) return;
+  const t = $(".tab", tabsEl); if (!t) return;
+  tabsEl.style.setProperty("--tabw", t.getBoundingClientRect().width + "px");
+  tabsEl.classList.add("lock");
+}
+tabsEl.addEventListener("mouseleave", () => { if (!tabsEl.classList.contains("lock")) return; tabsEl.classList.remove("lock"); renderTabs(true); });
+tabsEl.addEventListener("pointerdown", (e) => { if (e.button === 1) e.preventDefault(); }); // sem autoscroll do botão do meio
+// Arrastar para reordenar (mouse/caneta).
+tabsEl.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0 || e.pointerType === "touch" || e.target.closest("[data-close]")) return;
+  const el = e.target.closest(".tab"); if (!el) return;
+  tabDrag = { el, from: +el.dataset.i, x0: e.clientX, id: e.pointerId, on: false, to: +el.dataset.i };
+});
+tabsEl.addEventListener("pointermove", (e) => {
+  const d = tabDrag; if (!d || e.pointerId !== d.id) return;
+  const dx = e.clientX - d.x0;
+  if (!d.on) {
+    if (Math.abs(dx) < 6) return;
+    d.on = true; tabsEl.setPointerCapture(d.id); tabsEl.classList.add("dragging"); d.el.classList.add("drag");
+    d.els = [...tabsEl.querySelectorAll(".tab")];
+    d.rects = d.els.map((x) => x.getBoundingClientRect());
+    d.step = d.els.length > 1 ? d.rects[1].left - d.rects[0].left : d.rects[0].width;
+  }
+  const r = d.rects[d.from], min = d.rects[0].left - r.left, max = d.rects.at(-1).right - r.right;
+  const mx = Math.max(min, Math.min(max, dx));
+  d.el.style.transform = `translateX(${mx}px)`;
+  const c = r.left + r.width / 2 + mx;
+  const to = d.to = d.rects.filter((q, i) => i !== d.from && c > q.left + q.width / 2).length;
+  d.els.forEach((x, i) => { if (i === d.from) return; x.style.transform = i > d.from && i <= to ? `translateX(${-d.step}px)` : i < d.from && i >= to ? `translateX(${d.step}px)` : ""; });
+});
+function endTabDrag(e) {
+  const d = tabDrag; if (!d || e.pointerId !== d.id) return;
+  tabDrag = null;
+  if (!d.on) return;
+  dragClick = true; setTimeout(() => dragClick = false, 0);
+  tabsEl.classList.remove("dragging");
+  if (d.to !== d.from) { const [t] = S.tabs.splice(d.from, 1); S.tabs.splice(d.to, 0, t); saveTabs(); }
+  renderTabs();
+}
+tabsEl.addEventListener("pointerup", endTabDrag);
+tabsEl.addEventListener("pointercancel", endTabDrag);
+tabsEl.addEventListener("click", (e) => { if (dragClick) e.stopImmediatePropagation(); }, true);
 // Deslizar na conversa (perto das bordas) troca de aba no celular.
 (function swipe() {
   let x0 = null, y0 = 0, t0 = 0;
@@ -925,6 +1041,7 @@ class ConvPane {
     this.el.innerHTML = `
       <div class="ph"><span class="st"></span><span class="pt" title="Toque duas vezes para renomear"></span><span class="chip goalchip" hidden></span>
         <span class="sp"></span><button class="ib" data-a="more" title="Mais ações" aria-label="Mais ações">${ic("more")}</button>${headTail()}</div>
+      <div class="qwenbar">☢ <b>QWEN LOCAL</b> SEM FILTRO · WEB + CÓDIGO EM SANDBOX · <b>/qwen-off</b> DESLIGA ☢</div>
       <div class="scroller"><div class="thread"></div></div>
       <button class="follow" hidden>↓ acompanhar</button>
       <div class="composerWrap">
@@ -977,6 +1094,9 @@ class ConvPane {
     cwd.classList.toggle("locked", !!m?.started);
     const mdl = $(".model", this.el); mdl.textContent = modelName(this.model) + (this.effort ? `, ${EFFORTS.find((e) => e[0] === this.effort)?.[1]}` : ""); mdl.title = "Modelo e esforço";
     $(".st", this.el).innerHTML = this.running ? '<span class="orb" title="trabalhando"></span>' : `<span class="light ${S.online ? "ok" : ""}"></span>`;
+    this.el.classList.toggle("qwen", !!m?.qwen);
+    if (m?.qwen) { mdl.textContent = "☢ Qwen 3.8 27B local" + (m.qwenLoop ? ` · 🔁 ${m.qwenLoop}` : ""); mdl.title = "Modo /qwen: modelo local sem filtro. /qwen-off desliga e descarrega."; }
+    if (this.input) this.input.placeholder = m?.qwen ? "☢ Pergunte ao Qwen local (sem filtro)…" : "O que você precisa?";
     const gc = $(".goalchip", this.el);
     gc.hidden = !m?.goal;
     if (m?.goal) { gc.textContent = `🎯 ${m.goal.iterations ? m.goal.iterations + "× " : ""}${m.goal.condition}`; gc.title = `Objetivo: ${m.goal.condition}${m.goal.last ? "\n\nÚltima verificação: " + m.goal.last : ""}\n\n/goal clear encerra`; }
@@ -995,12 +1115,13 @@ class ConvPane {
     for (const p of msg.parts) {
       const last = groups[groups.length - 1];
       if (p.kind === "tool") (last?.kind === "tools" ? last.items.push(p) : groups.push({ kind: "tools", items: [p] }));
-      else if (p.kind === "goal") groups.push(p);
+      else if (p.kind === "goal" || p.kind === "inject") groups.push(p);
       else groups.push({ kind: "text", text: p.text });
     }
     const open = new Set($$("details[data-k]", el).filter((d) => d.open).map((d) => d.dataset.k));
     el.innerHTML = groups.map((g, i) => {
       if (g.kind === "text") return renderEscolhas(g.text, this);
+      if (g.kind === "inject") return `<div class="inject"><b>Você, durante o turno:</b> ${esc(g.text)}</div>`;
       if (g.kind === "goal") return `<div class="goal ${g.status}"><b>🎯 ${g.status === "met" ? "Objetivo cumprido" : g.status === "capped" || g.status === "paused" ? "Pausado" : "Ainda não cumprido, continuando"}</b>\n${esc(g.text)}</div>`;
       const n = g.items.length, active = g.items.find((t) => t.status === "running");
       const errs = g.items.filter((t) => t.status === "error").length;
@@ -1017,13 +1138,14 @@ class ConvPane {
       + (isLive && !msg.parts.some((p) => p.status === "running") && msg.parts.at(-1)?.kind !== "text" ? `<div class="typing"><i></i><i></i><i></i> pensando</div>` : "")
       + (!isLive && msg.result ? `<div class="foot">${(msg.result.ms / 1000).toFixed(0)} s, ${msg.result.turns} ${msg.result.turns === 1 ? "turno" : "turnos"}${msg.result.subagentSteps ? `, ${msg.result.subagentSteps} passos de subagentes` : ""}</div>` : "");
     bindEscolhas(el, this);
+    bindEmbeds(el, isLive);
   }
   render(force) {
     const keep = this.atBottom();
     if (!this.messages.length) {
       const cat = S.catalog;
       const starts = [["Resuma meus WhatsApps não lidos", "WhatsApp"], ["O que tenho na agenda hoje?", "Agenda"],
-        ["E-mails importantes das últimas 24h", "Gmail"], ["Meus servidores estão ok?", "SSH"], ["Liste o que mudou nos meus projetos hoje", "pastas"]];
+        ["E-mails importantes das últimas 24h", "Gmail"], ["Liste o que mudou nos meus projetos hoje", "pastas"]];
       this.thread.innerHTML = `<div class="empty"><h1>Oi.</h1><p>Pede o que for. Tenho o PC inteiro${cat ? `, ${cat.mcp.filter((m) => m.status === "connected").length} integrações ligadas, ${cat.ssh.length} servidores SSH e ${cat.skills.length} skills` : ", as integrações, SSH e skills"} à mão.</p>
         <div class="starts">${starts.map(([s, k]) => `<button type="button" data-s="${esc(s)}">${esc(s)}<span>${esc(k)}</span></button>`).join("")}
         <button type="button" data-wastart>Ver os WhatsApps esperando resposta<span>caixa única</span></button></div>
@@ -1220,7 +1342,10 @@ async function updateAc(p) {
   let m;
   if ((m = pre.match(/(?:^|\s)\/([\w:.-]*)$/))) {
     const q = m[1].toLowerCase();
-    const builtins = [{ name: "goal", description: "Objetivo: o Claude só para quando a condição for cumprida (um verificador confere a cada parada). /goal clear encerra." }];
+    const builtins = [{ name: "goal", description: "Objetivo: o Claude só para quando a condição for cumprida (um verificador confere a cada parada). /goal clear encerra." },
+      { name: "qwen", description: "☢ Liga o Qwen 3.8 27B local sem filtro nesta conversa (GPU; busca web e código em sandbox). Pode vir com a pergunta: /qwen <pergunta>." },
+      { name: "qwen-off", description: "Desliga o modo Qwen e descarrega o modelo da GPU." },
+      { name: "loop", description: "(modo Qwen) /loop 15m <pedido> repete o pedido no intervalo; /loop stop encerra." }];
     const items = [...builtins, ...(S.catalog?.skills || [])].filter((s) => s.name.toLowerCase().includes(q))
       .sort((a, b) => a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q)).slice(0, 40)
       .map((s) => ({ label: "/" + s.name, desc: s.description, value: "/" + s.name + " " }));
@@ -1370,20 +1495,24 @@ class FilePane {
   async mount() {
     $(".pt", this.el).textContent = base(this.path);
     $(".cwd", this.el).textContent = tilde(this.path.slice(0, this.path.lastIndexOf("/")) || "/");
-    const v = $(".viewer", this.el), src = `/api/file?path=${encodeURIComponent(this.path)}`, ext = (this.path.match(/\.[^./]+$/)?.[0] || "").toLowerCase();
-    const info = await (await api(`/api/fs?path=${encodeURIComponent(this.path)}`)).json().catch(() => ({}));
-    if (info.error) { v.innerHTML = `<p class="muted">${esc(info.error)}</p>`; return; }
-    if (/\.(png|jpe?g|gif|webp|svg)$/.test(ext)) v.innerHTML = `<img src="${src}" alt="${esc(base(this.path))}">`;
-    else if (/\.(mp4|webm|mov)$/.test(ext)) v.innerHTML = `<video src="${src}" controls></video>`;
-    else if (/\.(mp3|ogg|oga|opus|wav|m4a)$/.test(ext)) v.innerHTML = `<audio src="${src}" controls></audio>`;
-    else if (ext === ".pdf") { v.classList.add("full"); v.innerHTML = `<iframe src="${src}"></iframe>`; }
-    else if (TEXT_EXT.test(this.path) || !ext || info.size < 512e3) {
-      if (info.size > 3e6) { v.innerHTML = `<p class="muted">Arquivo grande (${size(info.size)}). Baixe ou abra no PC.</p>`; return; }
-      const text = await (await fetch(src + "&text")).text();
-      if (/�|\u0000/.test(text.slice(0, 2000))) { v.innerHTML = `<p class="muted">Arquivo binário (${size(info.size)}). Baixe ou abra no PC.</p>`; return; }
-      v.innerHTML = /\.(md|markdown)$/.test(ext) ? `<div class="md" style="max-width:760px">${md(text)}</div>` : `<pre>${esc(text)}</pre>`;
-    } else v.innerHTML = `<p class="muted">Sem pré-visualização (${size(info.size)}). Baixe ou abra no PC.</p>`;
+    await previewInto($(".viewer", this.el), this.path);
   }
+}
+// Prévia de um arquivo dentro de um elemento (aba de arquivo ou bloco ```arquivo``` no chat).
+async function previewInto(v, path, inline) {
+  const src = `/api/file?path=${encodeURIComponent(path)}`, ext = (path.match(/\.[^./]+$/)?.[0] || "").toLowerCase();
+  const info = await (await api(`/api/fs?path=${encodeURIComponent(path)}`)).json().catch(() => ({}));
+  if (info.error) { v.innerHTML = `<p class="muted">${esc(info.error)}</p>`; return; }
+  if (/\.(png|jpe?g|gif|webp|svg)$/.test(ext)) v.innerHTML = `<img src="${src}" alt="${esc(base(path))}">`;
+  else if (/\.(mp4|webm|mov)$/.test(ext)) v.innerHTML = `<video src="${src}" controls></video>`;
+  else if (/\.(mp3|ogg|oga|opus|wav|m4a)$/.test(ext)) v.innerHTML = `<audio src="${src}" controls></audio>`;
+  else if (ext === ".pdf") { if (!inline) v.classList.add("full"); v.innerHTML = `<iframe src="${src}"></iframe>`; }
+  else if (TEXT_EXT.test(path) || !ext || info.size < 512e3) {
+    if (info.size > 3e6) { v.innerHTML = `<p class="muted">Arquivo grande (${size(info.size)}). Baixe ou abra no PC.</p>`; return; }
+    const text = await (await fetch(src + "&text")).text();
+    if (/�|\u0000/.test(text.slice(0, 2000))) { v.innerHTML = `<p class="muted">Arquivo binário (${size(info.size)}). Baixe ou abra no PC.</p>`; return; }
+    v.innerHTML = /\.(md|markdown)$/.test(ext) ? `<div class="md" style="max-width:760px">${md(text)}</div>` : `<pre>${esc(text)}</pre>`;
+  } else v.innerHTML = `<p class="muted">Sem pré-visualização (${size(info.size)}). Baixe ou abra no PC.</p>`;
 }
 function askAbout(path) {
   let p = activeConv();
@@ -1412,7 +1541,14 @@ function openFromHub(id) {
 // Sessões à vista não acumulam "não lida": vê-las já conta como lido (em todos os aparelhos).
 const visibleConvIds = () => document.visibilityState !== "visible" ? [] : S.view.filter((p) => p?.kind === "conv" && p.id).map((p) => p.id);
 const seenSent = new Set();
+let shownConvs = new Set();
+function leftConvs() { // conversas que saíram da tela: o servidor gera palavras-chave para a busca
+  const now = new Set(visibleConvIds());
+  for (const id of shownConvs) if (!now.has(id)) api("/api/leave", { conv: id }).catch(() => {});
+  shownConvs = now;
+}
 function seenVisible() {
+  leftConvs();
   for (const id of visibleConvIds()) {
     if (!S.convs.find((c) => c.id === id)?.unread || seenSent.has(id)) continue;
     seenSent.add(id); api("/api/seen", { conv: id }).finally(() => seenSent.delete(id));
@@ -1514,6 +1650,36 @@ class TodoPane {
 }
 function openTodo() { return openTab({ kind: "todo" }); }
 
+// Fila de respostas (rascunhos do WhatsApp prontos; Enter envia): /fila/ repassada pelo servidor, dentro de uma aba.
+const filaState = { pend: 0 };
+async function filaLoad() {
+  try { const d = await (await fetch("/fila/api/fila", { cache: "no-store" })).json();
+    filaState.pend = d.itens.filter((x) => !x.estado).length;
+    const b = $("[data-fila]"); if (b) { b.textContent = filaState.pend; b.hidden = !filaState.pend; }
+    renderTabsSoon(); } catch {}
+}
+class FilaPane {
+  kind = "fila";
+  constructor() {
+    this.el = document.createElement("section"); this.el.className = "pane filapane";
+    this.el.innerHTML = `<div class="ph"><span class="st">${ic("send")}</span><span class="pt">Fila de respostas</span><span class="sp"></span>
+      <button class="ib" data-a="reload" title="Atualizar" aria-label="Atualizar">${ic("refresh")}</button>${headTail()}</div>
+      <iframe src="/fila/" title="Fila de respostas" style="flex:1;width:100%;border:0;background:#0b141a"></iframe>`;
+    this.frame = $("iframe", this.el);
+    bindCommon(this);
+    this.el.addEventListener("click", (e) => { if (e.target.closest('[data-a="reload"]')) { this.frame.contentWindow?.location.reload(); filaLoad(); } });
+    this.timer = setInterval(() => { if (document.visibilityState === "visible") filaLoad(); }, 30e3);
+  }
+  save() { return { kind: "fila" }; }
+  matches(s) { return s.kind === "fila"; }
+  tabInfo() { return { title: "Fila", ind: ic("send"), count: filaState.pend || "" }; }
+  mount() { filaLoad(); }
+  onShow() { filaLoad(); }
+  focus() { this.frame?.focus(); }
+  destroy() { clearInterval(this.timer); }
+}
+function openFila() { return openTab({ kind: "fila" }); }
+
 // Workloads: trabalho / universidade / pessoal. Um filtro global (S.wl) vale para conversas, WhatsApp, agenda e pessoas.
 // A classificação de chats e pessoas vem do CRM (/api/pessoas); a das conversas do manager, do título.
 const WL = [["tudo", "Tudo"], ["trabalho", "💼 Trabalho"], ["universidade", "🎓 Universidade"], ["pessoal", "🏠 Pessoal"]];
@@ -1536,7 +1702,7 @@ function setWl(k) {
 }
 document.addEventListener("click", (e) => { const b = e.target.closest(".wlseg [data-wl]"); if (b) { e.stopPropagation(); setWl(b.dataset.wl); } }, true);
 const RX_UNI = /\b(faculdade|universidade|prova|mat[eé]ria|disciplina|integrador|est[aá]gio|aula|professor|tcc|semestre)\b/i;
-const RX_TRAB = /\b(trabalho|clientes?|proposta|vendas|comercial|suporte|produ[cç][aã]o|prod|deploy|equipe|crm)\b/i;
+const RX_TRAB = /\b(trabalho|empresa|crm|clientes?|proposta|vendas|comercial|suporte|produ[cç][aã]o|prod|deploy|s[oó]cios?|equipe|reuni[aã]o)\b/i;
 const wlConv = (c) => { const t = `${c.title || ""} ${c.cwd || ""}`; return RX_UNI.test(t) ? "universidade" : RX_TRAB.test(t) ? "trabalho" : "pessoal"; };
 const wlChat = (c) => c.fonte !== "pessoal" ? "trabalho" : wlMap.get(c.id) || "";
 const wlOk = (w) => S.wl === "tudo" || w === S.wl;
@@ -1608,7 +1774,7 @@ class PessoasPane {
     this.el = document.createElement("section"); this.el.className = "pane pessoas";
     this.el.innerHTML = `<div class="ph"><span class="st">${ic("people")}</span><span class="pt">Pessoas</span><span class="sp"></span>
       <button class="ib" data-a="reload" title="Atualizar" aria-label="Atualizar">${ic("refresh")}</button>${headTail()}</div>
-      <div class="hub"><div class="wlbox"></div><div class="pq"><input class="field" type="search" placeholder="Buscar nome, cartório, empresa, assunto" aria-label="Buscar pessoas">
+      <div class="hub"><div class="wlbox"></div><div class="pq"><input class="field" type="search" placeholder="Buscar nome, empresa, assunto" aria-label="Buscar pessoas">
         <button class="toggle" data-a="pend" title="Só quem tem pendência">Pendências</button><a href="/api/pessoas.vcf" download title="Arquivo para importar no celular ou no Google Contatos">⬇ contatos (.vcf)</a></div>
         <div class="info muted" style="font-size:12.5px;margin:0 2px 10px"></div><div class="lista"></div></div>`;
     this.box = $(".lista", this.el); this.inp = $(".pq input", this.el);
@@ -1928,7 +2094,7 @@ class WaPane {
       <div class="wa">
         <div class="wl">
           <div class="wtools">${wlSeg()}<div class="seg fontes" role="tablist"></div>
-            <div class="wsearch"><input class="field" type="search" placeholder="Buscar nome, cartório ou mensagem" aria-label="Buscar no WhatsApp" enterkeyhint="search">
+            <div class="wsearch"><input class="field" type="search" placeholder="Buscar nome, empresa ou mensagem" aria-label="Buscar no WhatsApp" enterkeyhint="search">
               <button class="toggle" data-a="wait" title="Mostrar só quem está esperando resposta (últimos 7 dias)">Esperando</button></div></div>
           <div class="wlist"></div>
         </div>
@@ -2091,24 +2257,36 @@ function renderSide() {
   renderConvs();
 }
 
+const convSearch = { q: "", res: null, t: 0 };
+function searchConvs(q) {
+  convSearch.q = q; convSearch.res = null; clearTimeout(convSearch.t);
+  convSearch.t = setTimeout(async () => {
+    try { const r = await getJSON("/api/search?q=" + encodeURIComponent(q)); if (convSearch.q === q) { convSearch.res = r; renderConvs(); } } catch {}
+  }, 220);
+}
 function renderConvs() {
   if (S.side !== "convs") return;
   const cur = new Set(S.view.filter((p) => p.kind === "conv" && p.id).map((p) => p.id));
   const open = new Set(S.tabs.filter((p) => p.kind === "conv" && p.id).map((p) => p.id));
-  const f = S.filter.toLowerCase();
-  const list = S.convs.filter((c) => wlOk(wlConv(c)) && (!f || c.title.toLowerCase().includes(f) || (c.cwd || "").toLowerCase().includes(f)));
+  const f = S.filter.toLowerCase().trim();
+  // Busca por similaridade (servidor): termos da conversa + palavras-chave geradas ao sair dela. Enquanto não chega, filtra pelo título.
+  const sr = f && convSearch.q === f && convSearch.res;
+  if (f && convSearch.q !== f) searchConvs(f);
+  const byId = new Map([...S.convs, ...(S.archived || [])].map((c) => [c.id, c]));
+  const list = sr ? sr.results.map((r) => ({ ...(byId.get(r.id) || { id: r.id, title: r.title, cwd: r.cwd, updatedAt: r.updatedAt }), hit: r })).filter((c) => wlOk(wlConv(c)))
+    : S.convs.filter((c) => wlOk(wlConv(c)) && (!f || c.title.toLowerCase().includes(f) || (c.cwd || "").toLowerCase().includes(f)));
   const keepFocus = document.activeElement?.id === "convSearch";
   const top = $(".side .body")?.scrollTop || 0;
   side.innerHTML = `<header><h2>Conversas</h2><button class="newbtn" data-x="new">${ic("plus")}Nova</button></header>
-    ${wlSeg()}<div class="search"><input id="convSearch" class="field" type="search" placeholder="Filtrar conversas" value="${esc(S.filter)}" aria-label="Filtrar conversas"></div>
+    ${wlSeg()}<div class="search"><input id="convSearch" class="field" type="search" placeholder="Buscar nas conversas (assunto, termo, pessoa)" value="${esc(S.filter)}" aria-label="Buscar nas conversas"></div>
     <div class="body">
       ${list.map((c) => `<div class="item${cur.has(c.id) ? " on" : ""}${c.unread ? " unread" : ""}" data-id="${c.id}">
         <span class="ind">${indFor(c) || (c.pinned ? '<span class="pin">◆</span>' : open.has(c.id) ? '<span class="light" title="aberta numa aba"></span>' : "")}</span>
-        <span class="t">${esc(c.title)}<span class="sub mono">${c.running && c.activity ? esc(c.activity) : esc(tilde(c.cwd)) + (c.model ? `, ${esc(modelName(c.model))}` : "")}</span></span>
+        <span class="t">${esc(c.title)}${c.hit ? `<span class="sub">${c.hit.archived ? "arquivada · " : ""}${esc(c.hit.snippet || c.hit.resumo || c.hit.keywords.slice(0, 6).join(", "))}</span>${c.hit.keywords.length ? `<span class="kws">${c.hit.keywords.slice(0, 5).map((k) => `<i>${esc(k)}</i>`).join("")}</span>` : ""}` : `<span class="sub mono">${c.running && c.activity ? esc(c.activity) : esc(tilde(c.cwd)) + (c.model ? `, ${esc(modelName(c.model))}` : "")}</span>`}</span>
         ${c.queued ? `<span class="badge">${c.queued} na fila</span>` : ""}
         <span class="when">${ago(c.updatedAt)}</span>
         <span class="acts"><button class="dsk" data-split="${c.id}" title="Abrir ao lado" aria-label="Abrir ao lado">${ic("split")}</button><button data-arch="${c.id}" title="Arquivar" aria-label="Arquivar">${ic("archive")}</button></span></div>`).join("")
-        || `<div class="item muted" style="cursor:default">${f ? "Nada com esse filtro." : "Nenhuma conversa ainda."}</div>`}
+        || `<div class="item muted" style="cursor:default">${f ? (convSearch.q === f && !convSearch.res ? "Buscando…" : "Nada parecido.") : "Nenhuma conversa ainda."}</div>`}
       <div class="group">Terminais <button data-x="term">${"＋"} Novo</button></div>
       ${S.terms.map((t) => `<div class="item" data-term="${t.id}"><span class="ind"><span class="light ${t.alive ? "ok" : "err"}"></span></span><span class="t mono">${esc(t.title)}<span class="sub">${esc(tilde(t.cwd))}</span></span>
         <span class="acts"><button class="dsk" data-tsplit="${t.id}" title="Abrir ao lado" aria-label="Abrir ao lado">${ic("split")}</button><button data-tkill="${t.id}" title="Encerrar" aria-label="Encerrar">${ic("power")}</button></span></div>`).join("")
@@ -2286,11 +2464,20 @@ function palette() {
     ...(S.catalog?.skills || []).map((s) => ["skill", "/" + s.name, () => { const p = activeConv() || openTab({ kind: "conv", id: null }); showTab(p, false); p.insert("/" + s.name); }, s.description]),
   ];
   const close = () => wrap.remove();
+  let palQ = "", palRes = null, palT = 0;
   const paint = () => {
     const q = inp.value.trim().toLowerCase();
     items = /^[\/~]/.test(q) && q.length > 1 && !(S.catalog?.skills || []).some((s) => ("/" + s.name).startsWith(q))
       ? [["caminho", inp.value.trim(), () => showFiles(inp.value.trim())]]
       : all().filter(([k, t, , d]) => !q || t.toLowerCase().includes(q) || k.includes(q) || (d || "").toLowerCase().includes(q)).slice(0, 60);
+    if (q.length >= 2 && !/^[\/~]/.test(q)) {
+      if (palQ !== q) { palQ = q; palRes = null; clearTimeout(palT); palT = setTimeout(async () => { try { const r = await getJSON("/api/search?q=" + encodeURIComponent(q)); if (palQ === q) { palRes = r; paint(); } } catch {} }, 220); }
+      if (palRes) {
+        const sim = palRes.results.slice(0, 12).map((r) => ["conversa", r.title, () => openTab({ kind: "conv", id: r.id }), (r.archived ? "arquivada · " : "") + (r.snippet || r.resumo || r.keywords.join(", "))]);
+        const ids = new Set(sim.map((x) => x[1]));
+        items = [...items.filter(([k, t]) => k !== "conversa" || !ids.has(t)).filter(([k]) => k === "ação"), ...sim, ...items.filter(([k, t]) => k !== "ação" && !(k === "conversa" && ids.has(t)))].slice(0, 60);
+      }
+    }
     sel = Math.min(sel, Math.max(0, items.length - 1));
     res.innerHTML = items.map(([k, t, , d], i) => `<div data-i="${i}"${i === sel ? ' class="on"' : ""}><em>${esc(k)}</em><b style="font-weight:550;white-space:nowrap">${esc(t)}</b><span>${esc(d || "")}</span></div>`).join("") || `<div class="muted">Nada encontrado.</div>`;
   };
@@ -2391,6 +2578,7 @@ $("#topHub").onclick = () => openHub();
 $("#railTerm").onclick = () => { closeDrawer(); newTerm({}); };
 $("#railPalette").onclick = () => palette();
 $("#railTarefas").onclick = () => openTodo();
+$("#railFila").innerHTML = ic("send") + '<span class="count" data-fila hidden></span>'; $("#railFila").onclick = () => { closeDrawer(); openFila(); }; filaLoad(); setInterval(filaLoad, 60e3);
 $("#topVoz").innerHTML = ic("mic"); $("#topVoz").onclick = () => openVoz();
 $("#railVoz").innerHTML = ic("mic"); $("#railVoz").onclick = () => { closeDrawer(); openVoz(); };
 $("#railPessoas").innerHTML = ic("people"); $("#railPessoas").onclick = () => { closeDrawer(); openPessoas(); };
@@ -2441,7 +2629,15 @@ loadCatalog();
 setTimeout(() => waLoad(), 1500);
 // WhatsApp desconectado: mostra o QR de pareamento por cima de tudo até conectar
 async function waQr() {
-  let r; try { r = await getJSON("/api/wa/qr"); } catch { return; }
+  let r;
+  try {
+    const q = await api("/api/wa/qr");
+    if (q.ok) r = await q.json();
+    else { // servidor antigo sem /api/wa/qr: lê o PNG que o vigia mantém só enquanto o QR vale
+      const f = await api("/api/file?path=" + encodeURIComponent("~/apps/whatsapp-mcp/whatsapp-bridge/store/qr.png") + "&_=" + Date.now());
+      r = f.ok ? { precisa: true, img: URL.createObjectURL(await f.blob()), at: f.headers.get("content-length") + ":" + ((Date.now() / 20e3) | 0) } : { precisa: false };
+    }
+  } catch { return; }
   let box = $("#waQr");
   if (!r.precisa) { box?.remove(); return; }
   if (!box) {
@@ -2460,6 +2656,18 @@ async function waQr() {
 }
 setInterval(() => { if (document.visibilityState === "visible") waQr(); }, 5000);
 waQr();
+
+// autoReloadUI: se o index.html mudar no servidor, recarrega sozinho quando o campo de texto estiver vazio (sem perder o que está sendo escrito).
+(() => { let base = null;
+  const sig = (t) => t.length + ":" + [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
+  fetch(location.pathname, { cache: "no-store" }).then((r) => r.text()).then((t) => (base = sig(t))).catch(() => {});
+  setInterval(async () => {
+    if (!base || document.visibilityState !== "visible") return;
+    try { const t = await (await fetch(location.pathname, { cache: "no-store" })).text(); if (sig(t) === base) return;
+      const ocupado = [...document.querySelectorAll("textarea")].some((x) => x.value.trim());
+      if (!ocupado) location.reload(); else toast("Nova versão da tela: aperte F5 quando terminar de escrever"); } catch {}
+  }, 30e3);
+})();
 </script>
 </body>
 </html>

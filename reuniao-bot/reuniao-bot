@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Bot de reunião do manager. Ver README.md (nesta pasta)
+exec /usr/bin/python3 "$(dirname "$(readlink -f "$0")")/bot.py" "$@"

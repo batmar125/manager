@@ -1,0 +1,37 @@
+/* --- Pessoas (controles vêm do kit ui/; aqui só layout e o conteúdo do detalhe) --- */
+.pes-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.pes-l { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.pes-d { display: none; min-height: 0; min-width: 0; background: var(--bg); }
+.pes-body.detail .pes-l { display: none; }
+.pes-body.detail .pes-d { display: flex; }
+.pes-body.split { grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); }
+.pes-body.split .pes-l { display: flex; border-right: 1px solid var(--line); }
+.pes-body.split .pes-d { display: flex; }
+.pes-d > .u-empty { margin: auto; }
+
+.pes-tools { padding: 10px 12px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pes-q { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.pes-n { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.pes-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 24px; }
+.pes-more { width: 100%; margin-top: 4px; }
+
+.pes-det { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 40px; outline: 0; max-width: 760px; width: 100%; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.55; animation: pes-rise .2s var(--ease); }
+@keyframes pes-rise { from { opacity: 0; transform: translateY(6px); } }
+.pd-h { display: flex; gap: 12px; align-items: center; }
+.pd-t { flex: 1; min-width: 0; }
+.pd-t h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; line-height: 1.25; }
+.pd-t span { font-size: 13px; color: var(--ink-2); }
+.pd-tags, .pd-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.pes-det p { margin: 0; }
+.pes-det h3 { margin: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; }
+.pes-det ul { margin: 0; padding-left: 18px; }
+.pes-det li + li { margin-top: 3px; }
+.pd-dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 13.5px; }
+.pd-dl dt { color: var(--ink-3); }
+.pd-dl dd { margin: 0; overflow-wrap: anywhere; }
+.pd-src { font-size: 12px; margin: 2px 2px 0; }
+
+@media (max-width: 860px) {
+  .pes-det { padding: 12px 14px calc(40px + env(safe-area-inset-bottom)); }
+}

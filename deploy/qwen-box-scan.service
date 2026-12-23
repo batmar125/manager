@@ -1,0 +1,6 @@
+[Unit]
+Description=Atualiza as máscaras de segredos do qwen-box e recria o container se a lista mudou
+
+[Service]
+Type=oneshot
+ExecStart=%h/manager/qwen/box/box.sh scan

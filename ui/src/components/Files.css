@@ -1,0 +1,64 @@
+/* --- Arquivos (v3) — peças do kit (ui/); aqui só layout. --- */
+.fx { position: relative; }
+.fx-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(320px, 440px) 1fr; }
+.fx-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
+
+.fx-crumbs { display: flex; align-items: center; gap: 4px; padding: 8px 8px 4px 8px; min-height: 44px; }
+.fx-segs { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.fx-segs::-webkit-scrollbar { display: none; }
+.fx-segs .u-btn { padding: 0 6px; }
+.fx-segs .u-btn[aria-current] { color: var(--ink); font-weight: 600; }
+.fx-pathform { flex: 1; display: flex; }
+.fx-path { flex: 1; min-width: 0; height: var(--u-h-sm); border: 1px solid var(--amber); border-radius: var(--u-r); padding: 0 9px; background: var(--surface); outline: 0; }
+
+/* Ações da pasta: no desktop quebram em duas linhas em vez de rolar escondidas. */
+.fx-side > .u-toolbar { border-bottom: 0; padding-top: 2px; }
+@media (min-width: 861px) { .fx-side > .u-toolbar { flex-wrap: wrap; } }
+
+.fx-filter { display: flex; padding: 0 12px 8px; }
+.fx-up { display: flex; align-items: center; gap: 8px; margin: 0 12px 8px; padding: 6px 10px; border-radius: var(--u-r); background: var(--amber-soft); font-size: 12.5px; overflow: hidden; white-space: nowrap; }
+.fx-up span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+.fx-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 16px; }
+/* Ações por linha aparecem no hover (desktop) por cima da coluna de tamanho/data; ficam fora do botão da linha. */
+.fx-item { position: relative; }
+.fx-ico { color: var(--ink-3); width: 22px; }
+.fx-ico.d { color: var(--amber); }
+.fx-item .u-li-meta { font-variant-numeric: tabular-nums; }
+.fx-acts { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: none; gap: 2px; background: var(--sunk); border-radius: var(--u-r); padding-left: 6px; }
+.fx-item:has(.u-li.u-on) .fx-acts { background: var(--surface); }
+.fx-item:hover .fx-acts, .fx-item:focus-within .fx-acts { display: flex; }
+.fx-item:hover .u-li-meta, .fx-item:focus-within .u-li-meta { visibility: hidden; }
+.fx-more { display: flex; justify-content: center; padding: 6px 0; }
+.fx-foot { font-size: 11.5px; text-align: center; margin: 10px 0 0; }
+
+.fx-prev { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--surface); }
+.fx-prev > .u-empty { flex: 1; align-content: center; }
+.fx-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fx-vb { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.fx-media { flex: 1; display: grid; place-items: center; padding: 16px; background: var(--bg); }
+.fx-media img, .fx-media video { max-width: 100%; max-height: calc(100dvh - 140px); border-radius: 8px; object-fit: contain; }
+.fx-media audio { width: min(100%, 520px); }
+.fx-pdf { flex: 1; width: 100%; border: 0; background: #fff; min-height: 60vh; }
+.fx-md { padding: 18px 24px 40px; max-width: 820px; }
+.fx-text { margin: 0; padding: 14px 18px 30px; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+
+.fx-drop { position: absolute; inset: 8px; z-index: 30; display: grid; place-items: center; border: 2px dashed var(--amber); border-radius: 14px; background: color-mix(in srgb, var(--surface) 85%, transparent); pointer-events: none; }
+.fx-drop div { display: grid; justify-items: center; gap: 6px; color: var(--ink); }
+.fx-drop span { font-size: 12px; color: var(--ink-2); }
+
+@media (max-width: 860px) {
+  .fx-body { grid-template-columns: minmax(0, 1fr); }
+  .fx-side { border-right: 0; background: var(--surface); }
+  .fx-prev { display: none; }
+  /* prévia aberta = tela própria com o cabeçalho dela (voltar); o de "Arquivos" some */
+  .fx.has-sel > .ch, .fx.has-sel .fx-side { display: none; }
+  .fx.has-sel .fx-prev { display: flex; }
+  .fx-path { font-size: 16px; } /* evita zoom do iOS */
+  /* sem hover no toque: ações ficam na prévia do arquivo */
+  .fx-item:hover .fx-acts, .fx-item:focus-within .fx-acts { display: none; }
+  .fx-item:hover .u-li-meta, .fx-item:focus-within .u-li-meta { visibility: visible; }
+  .fx-md { padding: 14px 14px 40px; }
+  .fx-text { padding: 12px 12px 30px; font-size: 12px; }
+  .fx-media img, .fx-media video { max-height: calc(100dvh - 120px); }
+}

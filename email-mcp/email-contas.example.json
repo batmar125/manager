@@ -1,0 +1,5 @@
+[
+  {"nome": "pessoal", "email": "conta@example.com", "senha": "abcd efgh ijkl mnop"},
+  {"nome": "trabalho", "email": "voce@empresa.example.com", "senha": "SENHA-DE-APP-AQUI",
+   "imap": "imap.gmail.com", "smtp": "smtp.gmail.com", "de": "Seu Nome <voce@empresa.example.com>"}
+]

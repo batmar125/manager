@@ -1,0 +1,32 @@
+/* --- Terminal (v3) — peças do kit (ui/); aqui só layout e a área escura do xterm. --- */
+.tx-loading { display: flex; align-items: center; gap: 10px; min-height: var(--u-h-md); padding: 8px 12px; color: var(--ink-3); font-size: 13px; }
+
+/* abas: Chip (ativo = terminal na tela, bolinha = vivo/encerrado) + fechar */
+.tx-tabs { display: flex; gap: 6px; }
+.tx-tab { display: inline-flex; align-items: center; gap: 0; flex: none; max-width: 260px; }
+.tx-tab .u-chip { min-width: 0; }
+
+.tx-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #0d1116; position: relative; }
+.tx-term { flex: 1; min-height: 0; padding: 8px 0 4px 10px; }
+.tx-term .xterm { height: 100%; }
+.tx-term .xterm-viewport { overscroll-behavior: contain; }
+.tx-err { flex: 1; display: grid; place-content: center; background: var(--surface); }
+.tx-dead { position: absolute; top: 8px; right: 18px; font-size: 11px; color: #ef6f62; background: #1b242e; padding: 2px 8px; border-radius: 10px; pointer-events: none; }
+
+/* Barra de teclas (celular/toque): própria por ficar sobre o fundo escuro, mas com altura e raio do kit. */
+.tx-keys { display: none; gap: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: #151c24; border-top: 1px solid #26313c; overflow-x: auto; scrollbar-width: none; flex: none; }
+.tx-keys::-webkit-scrollbar { display: none; }
+.tx-key { flex: none; min-width: var(--u-h-md); height: var(--u-h-sm); padding: 0 10px; border-radius: var(--u-r); border: 1px solid #2d3946; background: #222c37; color: #dfe5ea;
+  font: 500 13px/1 var(--mono); touch-action: manipulation; user-select: none; transition: background .15s; }
+.tx-key:active { background: #34414e; }
+.tx-key.tx-key-on { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+
+.tx-empty { flex: 1; display: grid; place-content: center; }
+.tx-empty-a { display: flex; gap: 8px; margin-top: 4px; }
+
+/* barra de teclas: celular ou qualquer tela de toque */
+@media (max-width: 860px), (pointer: coarse) { .tx-keys { display: flex; } }
+@media (max-width: 860px) {
+  .tx-term { padding: 4px 0 2px 4px; }
+  .tx-tab { max-width: 200px; }
+}

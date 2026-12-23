@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Roda um Claude headless FORA do serviço manager (sobrevive a restart), com retry exponencial em erro 5xx da API.
+# Uso: claude-fora <nome> <arquivo-prompt> [cwd]
+#   lança: systemd-run --user --unit=fora-<nome> --collect <manager>/bin/claude-fora --run <nome> <prompt> <cwd>
+# Estado/saída: <manager>/state/fora/<nome>/ (session, log.jsonl, resultado.md, status)
+set -uo pipefail
+CLAUDE=${CLAUDE_BIN:-$HOME/.local/bin/claude}
+ROOT=$(dirname "$(dirname "$(readlink -f "$0")")")   # pasta do manager (pai de bin/)
+if [[ "${1:-}" != "--run" ]]; then
+  nome=$1; prompt=$(readlink -f "$2"); cwd=${3:-$ROOT}
+  exec systemd-run --user --unit="fora-$nome" --collect --property=WorkingDirectory="$cwd" \
+    "$(readlink -f "$0")" --run "$nome" "$prompt" "$cwd"
+fi
+shift; nome=$1; prompt=$2; cwd=$3
+D=$ROOT/state/fora/$nome; mkdir -p "$D"; cd "$cwd"
+delays=(${CLAUDE_FORA_DELAYS:-5 10 20 40})   # backoff exponencial, 75 s no total (limite 90 s)
+tentativa=0; esperado=0
+echo "rodando $(date -Is)" > "$D/status"
+while :; do
+  args=(-p --output-format json --dangerously-skip-permissions --add-dir "$HOME" --add-dir /)
+  if [[ -s "$D/session" ]]; then
+    msg="continue — a execução anterior caiu com erro 5xx da API. Retome de onde parou sem refazer o que já está salvo."
+    out=$("$CLAUDE" "${args[@]}" --resume "$(cat "$D/session")" "$msg" 2>>"$D/stderr.log")
+  else
+    out=$("$CLAUDE" "${args[@]}" < "$prompt" 2>>"$D/stderr.log")
+  fi
+  echo "$out" >> "$D/log.jsonl"
+  sid=$(jq -r '.session_id // empty' <<<"$out" 2>/dev/null); [[ -n "$sid" ]] && echo "$sid" > "$D/session"
+  erro=$(jq -r 'if .is_error then (.result // .subtype // "erro") else "" end' <<<"$out" 2>/dev/null || echo "saida invalida: ${out:0:300}")
+  [[ -z "$out" ]] && erro="sem saida (ver stderr.log)"
+  if [[ -z "$erro" ]]; then
+    jq -r '.result' <<<"$out" > "$D/resultado.md"; echo "ok $(date -Is) tentativas=$tentativa" > "$D/status"; exit 0
+  fi
+  if grep -qiE 'API Error:\s*5[0-9][0-9]|server_error|Internal server error|overloaded|\b529\b' <<<"$erro$(tail -c 2000 "$D/stderr.log")" && (( tentativa < ${#delays[@]} )); then
+    w=${delays[$tentativa]}; tentativa=$((tentativa+1)); esperado=$((esperado+w))
+    echo "5xx; tentativa $tentativa/${#delays[@]} em ${w}s (total ${esperado}s) $(date -Is)" | tee -a "$D/retries.log" > "$D/status"
+    sleep "$w"; continue
+  fi
+  echo "falhou $(date -Is): ${erro:0:500}" > "$D/status"; exit 1
+done

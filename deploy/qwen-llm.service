@@ -1,0 +1,22 @@
+[Unit]
+Description=Qwen local (llama-server, modo /qwen do manager)
+
+[Service]
+Environment=CUDA_VISIBLE_DEVICES=0
+# Modelo baixado por qwen/download.sh (QWEN_MODEL_DIR, padrão ~/models/qwen38-heretic); binário de qwen/build-llama.sh.
+ExecStart=%h/manager/qwen/llama.cpp/build/bin/llama-server \
+  -m %h/models/qwen38-heretic/Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-IQ4_XS.gguf \
+  --host 127.0.0.1 --port 7801 --alias qwen \
+  -ngl 99 -c 32768 --parallel 1 -fa on --cache-type-k q8_0 --cache-type-v q8_0 \
+  --load-mode none -t 6 --jinja --reasoning-format deepseek --no-webui
+# Tetos: RAM até 22 GB (o pico é no processamento de prompt grande; com 6 GB o systemd-oomd matava o modelo em prompts
+# de ~8k tokens), 4 núcleos, prioridade baixa. VRAM fica em ~18 GB (IQ4_XS + 32k de contexto).
+MemoryHigh=18G
+MemoryMax=22G
+MemorySwapMax=0
+CPUQuota=400%
+Nice=5
+TasksMax=128
+# Sob demanda: o manager sobe no /qwen e para no /qwen-off (sem [Install] de propósito).
+Restart=no
+TimeoutStopSec=20

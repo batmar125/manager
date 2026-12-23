@@ -1,0 +1,42 @@
+/* Tela de chat: só layout; botões, chips e menus vêm do kit (ui/). */
+.cv-anchor { display: inline-flex; flex: none; min-width: 0; }
+.cv-tools { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.cv-chip { flex: 0 1 auto; max-width: 200px; margin-left: 4px; }
+.cv-chip .u-chip { max-width: 100%; }
+.cv-sp { flex: 1; }
+.cv-tools .u-btn { margin-right: 6px; }
+.cv-send { border-radius: 50%; transition: opacity .15s, transform .1s; }
+.cv-send:disabled { opacity: .35; cursor: default; }
+.cv-send:not(:disabled):active { transform: scale(.92); }
+.cv-follow { position: absolute; left: 50%; transform: translateX(-50%); bottom: 130px; z-index: 5; box-shadow: var(--shadow); border-radius: 999px; }
+.livebar .u-spin { color: var(--amber); width: 12px; height: 12px; }
+
+/* fila de mensagens: chip + remover */
+.cv-queue { display: flex; gap: 6px; flex-wrap: wrap; }
+.cv-q { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; min-width: 0; }
+.cv-q .u-chip { max-width: 280px; }
+
+/* conversa nova */
+.nc-hint { margin: 0 0 6px; font-size: 14px; }
+.nc-hint b { color: var(--ink-2); font-weight: 600; }
+.nc-keys { margin: 0; font-size: 12.5px; }
+
+/* conteúdo dentro das folhas (Sheet) */
+.cv-pad { padding: 2px 6px 4px; }
+.cv-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 6px 4px; font-size: 12px; }
+.cv-wait { margin: 6px 12px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.cv-mono { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.cv-in { width: 100%; height: var(--u-h-md); padding: 0 10px; border-radius: var(--u-r); border: 1px solid var(--line); background: var(--surface); outline: 0; font-size: 13px; color: var(--ink); }
+.cv-in:focus { border-color: var(--amber); }
+.cv-in[aria-invalid=true] { border-color: var(--err); }
+.cv-err { color: var(--err); font-size: 12.5px; margin: 2px 12px 4px; }
+.cv-path { padding: 2px 12px 4px; word-break: break-all; font-size: 13px; }
+.cv-note { margin: 0 12px 6px; font-size: 12.5px; }
+.u-sheet .u-sec:first-child h6 { margin-top: 6px; }
+
+@media (max-width: 860px) {
+  .cv-chip { max-width: 130px; }
+  .cv-in { font-size: 16px; }
+}
+@media (max-width: 400px) { .cv-chip { max-width: 100px; } }
+@media (pointer: coarse) { .nc-keys { display: none; } }

@@ -1,0 +1,13 @@
+[Unit]
+Description=Bot de reunião do manager: lê a agenda e entra nas reuniões do Meet (ver reuniao-bot/README.md)
+After=pulseaudio.service whatsapp-bridge.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/manager/reuniao-bot/bot.py agenda
+Restart=on-failure
+RestartSec=30
+Nice=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

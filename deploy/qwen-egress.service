@@ -1,0 +1,12 @@
+[Unit]
+Description=Proxy de saída (só internet pública 80/443) do sandbox do /qwen
+
+[Service]
+# Ajuste o caminho do node se ele não estiver no PATH do systemd --user (ex.: nvm): ExecStart=%h/.nvm/versions/node/vXX/bin/node ...
+ExecStart=/usr/bin/env node %h/manager/qwen/egress-proxy.mjs
+Restart=always
+RestartSec=2
+MemoryMax=512M
+
+[Install]
+WantedBy=default.target

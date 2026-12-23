@@ -1,0 +1,21 @@
+{
+  "conta": "bot-reunioes@example.com",
+  "grupo_resposta": "123456789-000000@g.us",
+  "calendarios": [
+    "state/agenda.ics-url",
+    "state/agenda-bot.ics-url"
+  ],
+  "antecedencia_min": 2,
+  "so_tipos": ["trabalho", "universidade", "pessoal"],
+  "pular_titulo_com": ["[sem bot]", "#semBot"],
+  "espera_admissao_min": 15,
+  "sozinho_sair_min": 2,
+  "vazia_sair_min": 15,
+  "max_horas": 4,
+  "headless": true,
+  "legendas": true,
+  "motores_resumo": ["claude", "qwen-llm", "ollama"],
+  "claude_modelo": "sonnet",
+  "ollama_modelo": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+  "enviar_whatsapp": true
+}

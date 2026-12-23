@@ -6,10 +6,11 @@ const TZ_PADRAO = "America/Sao_Paulo";
 const TTL = 120e3;
 let cache = { at: 0, ics: "" };
 
-// Palavras que indicam faculdade e trabalho; ajuste ao seu caso (MANAGER_AGENDA_TRABALHO sobrescreve). O resto conta como pessoal.
-const UNIVERSIDADE = /(faculdade|universidade|prova|mat[eé]ria|disciplina|est[aá]gio|aula|professor|tcc|semestre)/i;
+// Palavras que indicam faculdade e trabalho; ajuste ao seu caso (MANAGER_AGENDA_UNIVERSIDADE / MANAGER_AGENDA_TRABALHO sobrescrevem). O resto conta como pessoal.
+const UNIVERSIDADE = process.env.MANAGER_AGENDA_UNIVERSIDADE ? new RegExp(process.env.MANAGER_AGENDA_UNIVERSIDADE, "i")
+  : /\b(faculdade|universidade|prova|mat[eé]ria|disciplina|est[aá]gio|aula|professor|tcc|semestre|calouro)\b/i;
 const TRABALHO = process.env.MANAGER_AGENDA_TRABALHO ? new RegExp(process.env.MANAGER_AGENDA_TRABALHO, "i")
-  : /(cliente|proposta|reuni[aã]o|call|alinhamento|demo|treinamento|implanta[cç][aã]o|sprint|daily|weekly)/i;
+  : /\b(cliente|proposta|reuni[aã]o|call|alinhamento|demo|treinamento|implanta[cç][aã]o|sprint|daily|weekly)\b/i;
 
 async function lerIcs(urlFile) {
   if (Date.now() - cache.at < TTL && cache.ics) return cache.ics;
